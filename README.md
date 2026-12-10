@@ -48,7 +48,7 @@ Windows only — it uses Win32 layered windows and a low-level keyboard hook.
 | **Hold on screen** | 0.5–8 seconds before a key fades |
 | **Key style** | five presets for the chips, plus **Custom** |
 | **Opacity** | 30–100%, for chips over busy footage |
-| **Every key** | show plain typing too, not just shortcuts |
+| **Every key** | show plain typing too, not just shortcuts — see the warning below |
 | **Solid background** | opaque chips, if the transparent ones ever look wrong |
 | **Panel** | dark or light, for the control panel itself |
 | **Hide this panel** | minimises it; capture keeps running |
@@ -103,9 +103,20 @@ shows a message box — a windowed build has no console to print to.
 
 keyglass reads keyboard input through a Windows low-level keyboard hook, which
 is the only way to see keys pressed in other applications. That input is used
-to draw a chip on screen and nothing else. Nothing is written to disk, and the
-app makes no network connections of any kind. The only file it writes is the
-settings ini above. See [PRIVACY.md](PRIVACY.md).
+to draw a chip on screen and nothing else. No keystroke is written to disk, and
+the app makes no network connections of any kind — there are no network imports
+in the source. The only file it writes is the settings ini above.
+
+**One thing to know before you record.** With **Every key** switched on, the
+app draws ordinary typing too, and it cannot tell a password field from any
+other field. Anything you type goes on screen and into the recording. Leave it
+off, which is the default, unless you are deliberately showing typing.
+
+Keystrokes typed on the Windows secure desktop — a UAC prompt, the sign-in
+screen — are never passed to applications, so keyglass cannot see them.
+
+Full policy: [PRIVACY.md](PRIVACY.md), also published at
+<https://chika.ng/ventures/keyglass/privacy>.
 
 ## Known limits
 
