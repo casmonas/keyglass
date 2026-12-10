@@ -1,0 +1,127 @@
+# keyglass
+
+On-screen keystroke display for Windows screen recordings. Shows the keys you
+press as chips in a corner of the screen, so viewers can follow along with
+shortcuts they cannot see you type.
+
+Built for recording software tutorials. It is a single Python file with no
+dependencies outside the standard library, and it ships as one exe.
+
+## What it does
+
+A small control panel opens. Press **Start capture** and every shortcut you
+press appears as a chip in the corner you chose, then fades. The overlay is
+click-through and stays out of Alt+Tab, so it never gets in the way of the
+thing you are recording. OBS and every other recorder pick it up in a
+**display** capture.
+
+By default only shortcuts and special keys show — `Ctrl`+`S`, `F5`, `Esc`,
+`Alt`+`Tab`. Plain typing is hidden, because the viewer already sees typed text
+appear in the app. **Every key** turns that off when you want it.
+
+## Install
+
+Grab `keyglass.exe` from [Releases](../../releases) and run it. Nothing to
+install, no admin rights.
+
+Windows will show a SmartScreen warning the first time — the exe is not code
+signed. **More info → Run anyway.** If that bothers you, build it yourself:
+
+    python -m pip install pyinstaller
+    python build-app.py
+    powershell -File make-shortcut.ps1     # desktop shortcut, optional
+
+Or just run the source:
+
+    python keyglass.py
+
+Needs Python 3.8+ with Tkinter, which the python.org installer includes.
+Windows only — it uses Win32 layered windows and a low-level keyboard hook.
+
+## Controls
+
+| Control | Does |
+| --- | --- |
+| **Start / Stop capture** | the big button: green when idle, orange while capturing |
+| **Corner** | which corner the keys appear in |
+| **Text size** | 14–64 px |
+| **Hold on screen** | 0.5–8 seconds before a key fades |
+| **Key style** | five presets for the chips, plus **Custom** |
+| **Opacity** | 30–100%, for chips over busy footage |
+| **Every key** | show plain typing too, not just shortcuts |
+| **Solid background** | opaque chips, if the transparent ones ever look wrong |
+| **Panel** | dark or light, for the control panel itself |
+| **Hide this panel** | minimises it; capture keeps running |
+
+Changing the corner or size while idle flashes a sample chip, so you can judge
+it without starting a capture.
+
+### Global hotkeys
+
+The panel will be minimised while you record, so these work from anywhere:
+
+| Keys | Does |
+| --- | --- |
+| `Ctrl`+`Alt`+`S` | start / stop capture |
+| `Ctrl`+`Alt`+`A` | every key / shortcuts only |
+| `Ctrl`+`Alt`+`P` | next corner |
+| `Ctrl`+`Alt`+`Q` | quit |
+
+### Theming
+
+The chips end up in the video, so they theme separately from the panel.
+
+| Style | Chip | Use for |
+| --- | --- | --- |
+| **Ink** | dark chip, warm off-white text | the default; sits well on most footage |
+| **Paper** | light chip, dark text | dark apps, terminals, dark-mode editors |
+| **Accent** | orange | when you want the keys to be the loud thing |
+| **Mono** | pure black and white | maximum contrast, small screens |
+| **Night** | deep blue | editors with blue syntax themes |
+
+**Custom** opens a colour picker for chip background and text. Both are stored
+as hex and can be typed in by hand.
+
+## Recording with it
+
+Minimise the control panel before you record. A minimised window is not in a
+display capture; a visible one is.
+
+The overlay is a normal top-level window, so a **display** capture picks it up.
+If you capture a single application window instead, either switch to a display
+capture or add the overlay as a second source.
+
+## Settings
+
+Saved to `%APPDATA%\keyglass\keyglass.ini` and restored next time. It is a plain
+ini file; the comments at the top of it list the valid values.
+
+If the app fails to start it writes `%APPDATA%\keyglass\keyglass-error.log` and
+shows a message box — a windowed build has no console to print to.
+
+## Privacy
+
+keyglass reads keyboard input through a Windows low-level keyboard hook, which
+is the only way to see keys pressed in other applications. That input is used
+to draw a chip on screen and nothing else. Nothing is written to disk, and the
+app makes no network connections of any kind. The only file it writes is the
+settings ini above. See [PRIVACY.md](PRIVACY.md).
+
+## Known limits
+
+- Windows only.
+- Tested on a single 1920×1080 display at 125% scaling. Multi-monitor and
+  high-DPI placement are plausible but unverified — [issues welcome](../../issues).
+- The process is DPI-unaware by design, so it sees the same virtualised
+  coordinates Windows reports for the work area and stays consistent with
+  them. On a mixed-DPI setup that may put chips in the wrong place.
+- No per-application profiles, no key logging history, no replay. It shows
+  what you just pressed and forgets it.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+Made by [Chika Dev Agency](https://chika.ng).

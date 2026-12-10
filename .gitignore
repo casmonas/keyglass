@@ -1,0 +1,21 @@
+# build output
+app/
+build/
+dist/
+*.spec
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# runtime
+keyglass.ini
+keyglass-error.log
+
+# editors / os
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
