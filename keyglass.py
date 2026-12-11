@@ -486,25 +486,27 @@ class Panel(object):
 
         # corner picker
         self.heading(r, 'CORNER')
+        # One row, not a 3x3 map. The map spent three rows to place five
+        # buttons, and its whole middle row was empty - the panel is tall
+        # enough to be clipped on a 1080p screen, and that was dead height.
+        # Each glyph already draws its own corner, so the spatial cue
+        # survives the flattening. A gap keeps top and bottom readable as
+        # two groups.
         grid = tk.Frame(r, bg=C['bg'])
         grid.pack(padx=16, anchor='w')
         self.corner_btns = {}
-        cells = {'tl': (0, 0), 'tr': (0, 2), 'bl': (2, 0), 'bc': (2, 1), 'br': (2, 2)}
-        marks = {'tl': '◰', 'tr': '◳', 'bl': '◱',
-                 'bc': '▬', 'br': '◲'}
-        for row in range(3):
-            for col in range(3):
-                here = [p for p, rc in cells.items() if rc == (row, col)]
-                if here:
-                    p = here[0]
-                    b = tk.Button(grid, text=marks[p], width=3, relief='flat', bd=0,
-                                  font=('Segoe UI', 13), cursor='hand2',
-                                  command=lambda p=p: self.set('pos', p))
-                    b.grid(row=row, column=col, padx=2, pady=2, ipady=1)
-                    self.corner_btns[p] = b
-                else:
-                    tk.Frame(grid, bg=C['hollow'], width=34, height=24
-                             ).grid(row=row, column=col, padx=2, pady=2)
+        marks = [('tl', '◰'), ('tr', '◳'), (None, None),
+                 ('bl', '◱'), ('bc', '▬'), ('br', '◲')]
+        for col, (pos, mark) in enumerate(marks):
+            if pos is None:
+                tk.Frame(grid, bg=C['bg'], width=14
+                         ).grid(row=0, column=col)
+                continue
+            b = tk.Button(grid, text=mark, width=3, relief='flat', bd=0,
+                          font=('Segoe UI', 13), cursor='hand2',
+                          command=lambda pos=pos: self.set('pos', pos))
+            b.grid(row=0, column=col, padx=2, pady=2, ipady=1)
+            self.corner_btns[pos] = b
 
         self.heading(r, 'TEXT SIZE')
         self.slider(r, 'size', 14, 64, 1, ' px')
