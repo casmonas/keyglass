@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  keyglass — MSIX package manifest, for Microsoft Store submission.
+
+  The package wraps the one-folder PyInstaller build. Running build-app.py with
+  its one-folder switch produces app/keyglass/, and installer/build-msix.ps1
+  lays that at the package root. The single-file exe is the GitHub-download
+  path and is NOT what goes in here: a single-file build unpacks itself to
+  %TEMP% on every launch, which inside a package is both slower and harder for
+  certification to reason about.
+
+  ── THREE FIELDS BELONG TO PARTNER CENTER, NOT TO YOU ────────────────────────
+  A Store package's identity is assigned by Partner Center and MUST match, byte
+  for byte, or the upload is rejected. After reserving the app name, open:
+      Partner Center → your app → Product management → Product identity
+  and copy the three values it shows into the <Identity> element below:
+      • Package/Identity/Name                   → Identity Name
+      • Package/Identity/Publisher              → Identity Publisher (CN=...)
+      • Package/Properties/PublisherDisplayName → Properties/PublisherDisplayName
+  The placeholders are marked REPLACE. They are written in the shape each
+  field's own schema demands (Identity Name allows only [-.A-Za-z0-9], and
+  Publisher must parse as a distinguished name), so that a local layout check
+  can pack. build-msix.ps1 refuses to pack while they remain, so a package carrying a stranger's identity cannot be built by
+  accident. The Publisher CN is an account-level value and is the same one
+  DevSweep uses — it is deliberately not written here, because this repository
+  is public and the value belongs with the account, not with the source.
+
+  ── WHY runFullTrust ─────────────────────────────────────────────────────────
+  keyglass installs a Windows low-level keyboard hook (WH_KEYBOARD_LL). That is
+  the only mechanism Windows offers for observing keys pressed in OTHER
+  applications, and observing them is the entire function of the app: it draws
+  the shortcut you just pressed on screen so that a viewer of your recording can
+  follow it. A hook of this kind cannot be installed from inside the AppContainer
+  sandbox. `runFullTrust` drops the sandbox so the packaged app runs with the
+  user's ordinary rights, exactly as the loose exe does.
+
+  ── THE CERTIFICATION QUESTION YOU WILL BE ASKED ─────────────────────────────
+  runFullTrust is a *restricted* capability, and an app that reads the keyboard
+  draws more scrutiny than most. Expect to justify both. The honest answer, and
+  the one that matches what the code actually does:
+
+    keyglass reads key events only to render them on screen for a few seconds.
+    Nothing is written to disk and nothing is transmitted — the source imports
+    no networking module of any kind, which is verifiable at
+    github.com/casmonas/keyglass. By default it displays only shortcuts and
+    special keys; ordinary typing is shown solely when the user switches on
+    "Every key", and the app's own documentation tells them to leave that off
+    while typing anything private. Keys entered on the Windows secure desktop
+    are never delivered to applications and so cannot be shown.
+
+  Point the listing's privacy policy at https://chika.ng/ventures/keyglass/privacy,
+  which says the same thing in the form the Store expects.
+
+  ── VERSION ──────────────────────────────────────────────────────────────────
+  Store packages use a four-part version whose REVISION (the last part) must be
+  0 — Microsoft reserves it. build-msix.ps1 takes -Version x.y.z and writes
+  x.y.z.0 here, so the package and keyglass.py's VERSION come from one number.
+-->
+<Package
+    xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+    xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+    IgnorableNamespaces="uap rescap">
+
+  <Identity
+      Name="REPLACE-IDENTITY-NAME"
+      Publisher="CN=REPLACE-IDENTITY-PUBLISHER"
+      Version="1.0.0.0"
+      ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>keyglass</DisplayName>
+    <PublisherDisplayName>REPLACE-PUBLISHER-DISPLAY-NAME</PublisherDisplayName>
+    <Logo>assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <!--
+      Windows 10 2004 (19041) is a safe modern floor and matches DevSweep, so
+      both products carry the same support statement. keyglass itself asks less
+      of the OS than that: Tk and the Win32 layered-window calls it uses have
+      been present for far longer.
+    -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <!--
+      EntryPoint="Windows.FullTrustApplication" is the packaged-desktop entry
+      point: it launches the exe directly rather than through a UWP activation
+      host. Executable is relative to the package root, where build-msix.ps1
+      lays the one-folder build.
+    -->
+    <Application Id="keyglass" Executable="keyglass.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+          DisplayName="keyglass"
+          Description="Shows the keys you press on screen, for screen recordings."
+          BackgroundColor="#1a1815"
+          Square150x150Logo="assets\Square150x150Logo.png"
+          Square44x44Logo="assets\Square44x44Logo.png">
+        <uap:DefaultTile
+            Wide310x150Logo="assets\Wide310x150Logo.png"
+            Square71x71Logo="assets\Square71x71Logo.png"
+            Square310x310Logo="assets\Square310x310Logo.png">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square150x150Logo" />
+            <uap:ShowOn Tile="wide310x150Logo" />
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

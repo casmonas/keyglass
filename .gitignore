@@ -19,3 +19,6 @@ keyglass-error.log
 .idea/
 Thumbs.db
 desktop.ini
+
+# packaging output
+installer/out/

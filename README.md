@@ -35,6 +35,10 @@ Or just run the source:
 
     python keyglass.py
 
+A Microsoft Store listing is in preparation. Installing from the Store will
+drop the SmartScreen warning entirely, because Store packages are signed by
+Microsoft.
+
 Needs Python 3.8+ with Tkinter, which the python.org installer includes.
 Windows only — it uses Win32 layered windows and a low-level keyboard hook.
 
@@ -128,6 +132,25 @@ Full policy: [PRIVACY.md](PRIVACY.md), also published at
   them. On a mixed-DPI setup that may put chips in the wrong place.
 - No per-application profiles, no key logging history, no replay. It shows
   what you just pressed and forgets it.
+
+## Packaging
+
+`installer/` holds the Microsoft Store path.
+
+    python tools/make-msix-assets.py              # tile PNGs, from keyglass.ico
+    powershell -File installer/build-msix.ps1     # -> installer/out/*.msix
+
+The package wraps the **one-folder** build, not the single-file exe: a
+single-file build unpacks itself to `%TEMP%` on every launch, which inside a
+package is slower and harder for certification to reason about. The version is
+read from `VERSION` in `keyglass.py` rather than passed in, so the panel, the
+package and the release tag cannot disagree.
+
+Three identity fields belong to Partner Center and ship as `REPLACE-`
+placeholders; the build refuses to pack while they remain. The manifest
+documents where each comes from, and carries the written justification for
+`runFullTrust` and for the keyboard hook — expect to be asked about both
+during certification.
 
 ## Licence
 

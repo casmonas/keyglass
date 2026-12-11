@@ -26,6 +26,10 @@ import tkinter as tk
 from tkinter import colorchooser, ttk
 from ctypes import wintypes
 
+VERSION = '0.1.2'
+PUBLISHER = 'Chika Dev Agency'
+HOMEPAGE = 'chika.ng'
+
 u32 = ctypes.WinDLL('user32', use_last_error=True)
 
 APP_DIR = (os.path.dirname(sys.executable) if getattr(sys, 'frozen', False)
@@ -573,6 +577,13 @@ class Panel(object):
         self.hide_btn.pack(fill='x', padx=16, pady=(9, 3))
         tk.Label(r, text='Ctrl+Alt+S start/stop  ·  Ctrl+Alt+A every key\n'
                          'Ctrl+Alt+P corner  ·  Ctrl+Alt+Q quit',
+                 bg=C['bg'], fg=C['faint'], font=('Segoe UI', 8), justify='left', anchor='w'
+                 ).pack(fill='x', padx=18, pady=(0, 8))
+
+        # There is no About box and no settings screen, so this line is the
+        # only place the app says who made it and which version you are on -
+        # which is the first thing anyone asks when reporting a problem.
+        tk.Label(r, text='keyglass %s  ·  by %s  ·  %s' % (VERSION, PUBLISHER, HOMEPAGE),
                  bg=C['bg'], fg=C['faint'], font=('Segoe UI', 8), justify='left', anchor='w'
                  ).pack(fill='x', padx=18, pady=(0, 10))
 
