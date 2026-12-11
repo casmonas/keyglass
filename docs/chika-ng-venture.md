@@ -18,10 +18,11 @@ which is the URL to give Partner Center on submission.
 | **Emoji** | ⌨️ |
 | **Index** | `04` |
 | **Status** | `building` — switch to `active` the day the Store listing goes live |
+| **Published** | **tick it.** The privacy URL is live only when this is ticked; `status` is not consulted |
 | **Sort order** | `4` |
 | **Tagline** | Shows the keys you press, on screen, while you record. |
 | **Display image** | A screenshot of the control panel with chips visible over a real app. Wide/landscape. |
-| **Live URL** | Leave blank until release, then the Microsoft Store listing URL |
+| **Live URL** | `https://github.com/casmonas/keyglass` — swap for the Store listing when it exists |
 | **Year** | `2026` |
 | **Role** | `Owner & Developer` |
 | **Stack** | `Python`, `Tkinter`, `Win32 API`, `PyInstaller` |
@@ -59,18 +60,24 @@ control panel, so it can be matched to whatever is being recorded.
 **Publisher:** `Chika Dev Agency`
 **Contact:** `info@chika.ng`
 
-The markdown body is the contents of [`../PRIVACY.md`](../PRIVACY.md), minus
-its top heading and meta block — the venture page renders those from the three
-fields above. Start the pasted body at the paragraph beginning "keyglass is a
-Windows desktop app…" and end it before the closing footer line.
+Paste [`privacy-body.md`](privacy-body.md) whole into the **Privacy policy**
+field. It is generated from [`../PRIVACY.md`](../PRIVACY.md) with the heading,
+the meta block and the footer already removed, because the venture page renders
+those itself from the three fields above. Regenerate it whenever PRIVACY.md
+changes, so the repository and the site never disagree.
 
 ---
 
 ## Before publishing
 
-The venture page will carry a link people click. Nothing is clickable yet:
+The repository is public and v0.1.2 is released, so the Live URL now goes
+somewhere real. One optional thing is still missing:
 
-1. Make the GitHub repo public, or point the Live URL at the Store listing.
-2. Cut a release with `keyglass.exe` attached — `python build-app.py`.
-3. Take the screenshot for the display image.
-4. Then flip **Status** to `active` and tick **Published**.
+- **Display image.** A screenshot of the control panel with chips visible over
+  a real app. The card renders without one, so this is not a blocker.
+
+Publishing the entry is what puts the privacy policy at
+`https://chika.ng/ventures/keyglass/privacy`, which the Microsoft Store
+submission needs. That URL requires **Published** ticked and the policy field
+filled — `status` is not consulted, so `building` is fine until the listing is
+live.
