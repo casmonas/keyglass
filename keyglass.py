@@ -26,7 +26,7 @@ import tkinter as tk
 from tkinter import colorchooser, ttk
 from ctypes import wintypes
 
-VERSION = '0.1.2'
+VERSION = '0.1.3'
 PUBLISHER = 'Chika Dev Agency'
 HOMEPAGE = 'chika.ng'
 
@@ -75,16 +75,16 @@ if DATA_DIR != APP_DIR and os.path.exists(_legacy_ini) and not os.path.exists(IN
 # are the part that ends up in the video.
 UI_THEMES = {
     'dark': dict(bg='#14120f', panel='#1d1a16', line='#2f2a23', ink='#f0ebe2',
-                 soft='#c3bbae', faint='#8a8278', accent='#e8653f', go='#5fae84',
-                 on_accent='#1a1008', on_go='#0f1a14', hollow='#1a1714'),
+                 soft='#c3bbae', faint='#8a8278', accent='#3fc3d6', go='#5fae84',
+                 on_accent='#06242a', on_go='#0f1a14', hollow='#1a1714'),
     'light': dict(bg='#e8e3da', panel='#f4f0e8', line='#d6cfc2', ink='#1a1815',
-                  soft='#4a443c', faint='#8a8278', accent='#bf3b18', go='#2f6f4f',
-                  on_accent='#fff4ef', on_go='#eef6f1', hollow='#ded8cd'),
+                  soft='#4a443c', faint='#8a8278', accent='#0f7b8a', go='#2f6f4f',
+                  on_accent='#eafafd', on_go='#eef6f1', hollow='#ded8cd'),
 }
 CHIP_THEMES = {
     'ink':    ('#1a1815', '#f0ebe2'),
     'paper':  ('#f4f0e8', '#1a1815'),
-    'accent': ('#bf3b18', '#fff2ec'),
+    'accent': ('#0f7b8a', '#eafafd'),
     'mono':   ('#000000', '#ffffff'),
     'night':  ('#0b1221', '#cfe3ff'),
 }

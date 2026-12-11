@@ -137,8 +137,15 @@ Full policy: [PRIVACY.md](PRIVACY.md), also published at
 
 `installer/` holds the Microsoft Store path.
 
+    python tools/make-icon.py                     # keyglass.ico, drawn
     python tools/make-msix-assets.py              # tile PNGs, from keyglass.ico
+    python tools/capture-store.py                 # listing images -> design/store
     powershell -File installer/build-msix.ps1     # -> installer/out/*.msix
+
+The icon is drawn by a script rather than kept only as a binary, so the accent
+colour lives in one place. The listing screenshots are captured from the
+running app, not mocked up — the overlay is a layered window, which `ImageGrab`
+cannot see, so they go through `PrintWindow` with `PW_RENDERFULLCONTENT`.
 
 The package wraps the **one-folder** build, not the single-file exe: a
 single-file build unpacks itself to `%TEMP%` on every launch, which inside a
