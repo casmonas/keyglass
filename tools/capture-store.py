@@ -8,6 +8,9 @@ Writes design/store/:
     01-panel-light.png     02-chips-light.png     03-styles-light.png
     hero-16x9.png          (3840x2160)
     logo-poster-9x16.png   (1440x2160)
+    store-logo-300.png     (300x300)     Partner Center "Store logos"
+    store-hero-1920.png    (1920x1080)
+    store-hero-2400.png    (2400x1200)   the 2:1 "super hero" shape
 
 The three screenshots contain REAL pixels of the running app, captured from the
 live windows - a Store screenshot that was drawn rather than captured would be
@@ -292,6 +295,30 @@ def main():
         w = d.textbbox((0, 0), text, font=f)[2]
         d.text((POSTER[0] // 2 - w // 2, dy), text, font=f, fill=fill)
     p = os.path.join(OUT, 'logo-poster-9x16.png'); im.save(p); written.append(p)
+
+    # Partner Center asks for exact pixel sizes in its Store logos section.
+    # 2400x1200 is 2:1, so it is laid out rather than cropped from the 16:9.
+    p = os.path.join(OUT, 'store-logo-300.png')
+    icon.resize((300, 300), Image.LANCZOS).convert('RGB').save(p)
+    written.append(p)
+
+    hero = Image.open(os.path.join(OUT, 'hero-16x9.png'))
+    p = os.path.join(OUT, 'store-hero-1920.png')
+    hero.resize((1920, 1080), Image.LANCZOS).save(p)
+    written.append(p)
+
+    wide = canvas((2400, 1200), DARK)
+    mark = icon.resize((380, 380), Image.LANCZOS)
+    wide.paste(mark, (300, 410), mark)
+    d = ImageDraw.Draw(wide)
+    d.text((800, 470), 'keyglass', font=font(150, True), fill=DARK['ink'])
+    d.text((806, 650), 'Shows the keys you press, on screen,',
+           font=font(56), fill=DARK['faint'])
+    d.text((806, 722), 'while you record.', font=font(56), fill=DARK['faint'])
+    d.text((806, 830), 'chika.ng', font=font(44), fill=DARK['accent'])
+    p = os.path.join(OUT, 'store-hero-2400.png')
+    wide.save(p)
+    written.append(p)
 
     print('wrote %d images to %s' % (len(written), OUT))
     for p in written:
