@@ -47,34 +47,91 @@ package carrying someone else's identity by accident.
 
 ## 2. Properties
 
+### Does this product access, collect, or transmit personal information?
+
+**Yes** — and then give the privacy policy URL it asks for:
+`https://chika.ng/ventures/keyglass/privacy`
+
+This one deserves a paragraph, because the instinctive answer is No and the
+instinct is wrong. Read the question again: it says *access*, collect, or
+transmit. keyglass installs a system-wide keyboard hook, so it unambiguously
+accesses whatever you type, which can include anything identifying. It does not
+retain or transmit a byte of it — but that is not the only thing being asked.
+
+**This does not contradict the age-ratings answer in section 3**, though it
+looks like it should. IARC asks whether the app *collects or shares* personal
+information: that is about retention and transmission, and No is correct there.
+Partner Center asks whether it *accesses* it. Two different questions.
+
+The risk is lopsided, which is what settles it. Answering Yes costs nothing,
+because the privacy policy it then requires already exists and is live.
+Answering No, for an app whose entire function is reading the keyboard, is the
+easiest possible way for a reviewer to decide the product was misrepresented —
+and that is a worse conversation than any amount of disclosure. For software in
+this category a visible privacy policy is a trust asset, not an admission.
+
+### Category
+
 | Field | Value |
 | --- | --- |
 | Category | **Photo & video** |
 | Subcategory | **Video production** |
-| Privacy policy URL | `https://chika.ng/ventures/keyglass/privacy` |
+
+Developer tools would put keyglass next to DevSweep, which is tidy but wrong:
+the people who need it are making screencasts, tutorials and course videos, not
+writing code. Video production is where they look. Choose Developer tools
+instead only if you would rather the two products sit together.
+
+### Support info (optional) — and public
+
+Everything in this block is **displayed on the public Store listing**. Fill in
+only what you are content for strangers to have.
+
+| Field | Value |
+| --- | --- |
 | Website | `https://chika.ng/ventures/keyglass` |
 | Support contact info | `info@chika.ng` |
+| Phone number | Leave blank unless it is a business line |
+| Address | Leave blank unless it is a business address |
 
-**On the category.** Developer tools would put keyglass next to DevSweep, which
-is tidy but wrong: the people who need it are making screencasts, tutorials and
-course videos, not writing code. Video production is where they look. Pick
-Developer tools instead only if you would rather the two products sit together.
+A support email is enough for a free utility. A street address and phone number
+on a public listing are a standing invitation, and they cannot be unpublished
+from whatever has already scraped them.
 
-**Product declarations** — answer honestly:
+### Display mode
+
+Leave **PC** and **HoloLens** both unchecked, and ignore the "secondary setup"
+radio beneath them. That whole section describes immersive Windows Mixed
+Reality experiences. Ticking either misclassifies the app.
+
+### Product declarations
 
 | Declaration | Answer |
 | --- | --- |
-| This app allows users to make purchases, but does not use the Microsoft commerce engine | No |
-| This app has been tested for accessibility | **No** — it has not. Do not tick this. |
-| This app depends on non-Microsoft drivers or NT services | No |
-| This app can function with a limited or intermittent internet connection | Yes — it never uses the network at all |
-| This app has hardware requirements | A keyboard, which every target machine has. Leave unticked. |
+| Allows purchases but does not use the Microsoft Store commerce system | Unticked |
+| Has been tested to meet accessibility guidelines | **Unticked** — it has not been. Do not tick this. |
+| Customers can install to alternate drives or removable storage | Ticked (the default; harmless) |
+| Windows can include this product's data in automatic OneDrive backups | Ticked (the default; for keyglass that is one ini of display preferences) |
+| Customers can use Windows record/broadcast features on this product | Ticked (the default, and inert — the greyed note says it applies only to the Games category) |
+| Supports pen and ink input | Unticked |
+| Incorporates generative AI features | **Unticked** — there are none |
 
-**System requirements** — minimum Windows 10 version 2004 (10.0.19041.0), x64.
-That floor comes from the manifest and matches DevSweep's, not from anything
-keyglass itself needs; its Win32 calls are far older than that.
+### System requirements
 
----
+| Field | Value |
+| --- | --- |
+| Minimum OS | Windows 10 version 2004 (10.0.19041.0), x64 |
+| Keyboard | Tick under **Recommended hardware** only |
+| Everything else | Leave unset — none of it applies |
+
+Keyboard belongs under Recommended rather than Minimum. It is the honest
+signal, since a physical keyboard is the entire point of the app, but Minimum
+makes Windows warn customers whose device lacks one, which would flag every
+touch-only tablet — and the hook sees on-screen keyboard input anyway, so the
+app is not actually broken there.
+
+The Windows floor comes from the manifest and matches DevSweep's, not from
+anything keyglass itself needs; its Win32 calls are far older than that.
 
 ## 3. Age ratings
 
@@ -98,6 +155,12 @@ becomes a label on screen for a few seconds and is then gone. Nothing is
 written to disk and the app opens no network connection of any kind. Answering
 No here is accurate — and the certification note in section 6 says so plainly
 so that nobody has to guess what you meant.
+
+**Why this differs from Properties.** Section 2 answers Yes to a
+similar-sounding question, and the two are not in conflict. That one asks
+whether the product *accesses* personal information, which a keyboard hook
+plainly does. This one asks whether it *collects or shares* it, which it does
+not. Answer each question as written rather than making them match.
 
 Expected outcome: rated for all ages (PEGI 3 / ESRB Everyone).
 
