@@ -26,7 +26,7 @@ import tkinter as tk
 from tkinter import colorchooser, ttk
 from ctypes import wintypes
 
-VERSION = '0.1.3'
+VERSION = '1.0.0'
 PUBLISHER = 'Chika Dev Agency'
 HOMEPAGE = 'chika.ng'
 

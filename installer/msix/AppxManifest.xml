@@ -63,14 +63,14 @@
     IgnorableNamespaces="uap rescap">
 
   <Identity
-      Name="REPLACE-IDENTITY-NAME"
-      Publisher="CN=REPLACE-IDENTITY-PUBLISHER"
+      Name="ChikaDevAgency.Keyglass"
+      Publisher="CN=81E90F58-98CB-430D-B3CF-A51097738554"
       Version="1.0.0.0"
       ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>keyglass</DisplayName>
-    <PublisherDisplayName>REPLACE-PUBLISHER-DISPLAY-NAME</PublisherDisplayName>
+    <PublisherDisplayName>Chika Dev Agency</PublisherDisplayName>
     <Logo>assets\StoreLogo.png</Logo>
   </Properties>
 
